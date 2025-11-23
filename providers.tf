@@ -1,0 +1,14 @@
+terraform {
+  required_version = ">= 1.3.0"
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~> 5.0" }
+    kubernetes = { source = "hashicorp/kubernetes", version = "~> 2.20" }
+    helm = { source = "hashicorp/helm", version = "~> 2.10" }
+  }
+}
+
+provider "aws" {
+  region     = var.aws_region
+  access_key = var.aws_access_key != "" ? var.aws_access_key : null
+  secret_key = var.aws_secret_key != "" ? var.aws_secret_key : null
+}
